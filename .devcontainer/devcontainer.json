@@ -1,5 +1,5 @@
 {
-  "name": "CS351 devContainer Template",
+  "name": "PA0 - GitHub and PLCC devContainer \"hello world\"",
   "build": {
     "dockerfile": "Dockerfile",
     "args": {
@@ -18,7 +18,7 @@
       "jdkDistro": "open"
     }
   },
-  "runArgs": ["--name", "cs351-devcontainer-template"],
+  "runArgs": ["--name", "pa0-github-and-plcc-devcontainer-hello-world"],
   "customizations": {
     "vscode": {
       "extensions": [

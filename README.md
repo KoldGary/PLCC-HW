@@ -1,49 +1,215 @@
-# CS351 Programming Languages - Fall 2025
+# CS351 - Setup and Environment Testing
 
-This is a template repository for CS351 Programming Languages course (Fall 2025). It provides a pre-configured development environment with the [PLCC (Programming Language Compiler Compiler)](https://github.com/ourPLCC/plcc) tool for building and experimenting with programming language implementations.
+**Due Date:** Sep 3
 
-## Features
+## Overview
 
-- Pre-installed PLCC tool for language design and implementation
-- Configured development container for consistent environment across platforms
-- Ready-to-use setup for course assignments and projects
-- Integrated agentic learning assistant with [Claude Code](https://claude.ai/code), [Gemini CLI](https://ai.google.dev/gemini-api/docs/cli), [GitHub Copilot CLI](https://github.com/github/gh-copilot), or [OpenAI Codex](https://openai.com/index/openai-codex/) for guided PLCC development
+Welcome to CS351: Programming Languages! This initial assignment ensures you have:
 
-## Getting Started
+1. Working devcontainer environment with PLCC
+2. Successfully run PLCC and evaluate a simple grammar
+3. Basic understanding of PLCC workflow
+4. Provided background information to help tailor the course
 
-1. Fork or use this template repository
-2. Open in a development container-supported environment ([VS Code with Dev Containers extension](https://code.visualstudio.com/docs/devcontainers/containers), [GitHub Codespaces](https://github.com/features/codespaces), [DevPod](https://devpod.sh/), etc.)
-3. Start building your programming language implementations
+This assignment verifies your development environment works before we dive into complex language implementation projects.
 
-## Agentic Learning Assistant
+---
 
-This environment includes an integrated learning assistant that helps guide your PLCC development process. The assistant follows specific pedagogical guidelines to help you learn programming language concepts through hands-on discovery.
+## QUESTION 1: Environment Setup and First PLCC Grammar
 
-### Key Features
+Verify your devcontainer environment and create your first PLCC language.
 
-- **Guided Discovery Learning**: The assistant asks leading questions rather than providing complete solutions
-- **PLCC Workflow Support**: Understands the `plccmk`, `scan`, `parse`, and `rep` command workflow
-- **Grammar Development Help**: Assists with lexical, syntactic, and semantic specification development
-- **Debugging Guidance**: Helps you systematically identify and resolve issues in your language implementations
+**Setup Check:** Create a file called `setup-verification.md`:
 
-### Supported Ruler Instructions
+# Setup Verification
 
-The environment is pre-configured with ruler instructions that enable the assistant to:
+## Environment Status
 
-- Explain PLCC grammar file structure and syntax
-- Guide token definition and regex pattern development
-- Help debug scanner, parser, and interpreter issues
-- Suggest systematic testing approaches using sample programs
-- Provide conceptual explanations of formal language theory
-- Support the three-phase development workflow (lexing → parsing → interpreting)
+- **GitHub Classroom working:** ✅ (you're reading this!)
+- **DevContainer loaded:** ✅ Yes / ❌ No
+- **Java available:** ✅ Yes / ❌ No
+- **PLCC available:** ✅ Yes / ❌ No
 
-### Usage Tips
+## Version Information
 
-- Ask conceptual questions about language design decisions
-- Request guidance on debugging specific PLCC errors
-- Seek help understanding grammar file sections and their interactions
-- Get assistance with systematic testing strategies for your language implementations
+```
+[Run: java -version]
+```
 
-## License
+```
+[Run: plccmk -h | head -3]
+```
 
-See [LICENSE.md](LICENSE.md) for licensing information.
+**Troubleshooting:** Make sure you're using VS Code with Dev Containers extension and Docker is running.
+
+**First Grammar:** Now create your first PLCC language! In the `q1/` directory, create a `grammar` file:
+
+```
+# Lexical specification
+skip WS '\s+'
+token HELLO 'hello'
+token WORLD 'world'
+
+# Syntactic specification
+<program> ::= <greeting>
+<greeting> ::= HELLO WORLD
+```
+
+**Test your grammar:**
+
+```bash
+# Navigate to q1 directory
+cd q1
+
+# Compile the grammar
+plccmk -c grammar
+
+# Test the scanner
+scan < input
+
+# Test the parser
+parse < input
+```
+
+**Document results:** Add to your `setup-verification.md`:
+
+## First Grammar Results
+
+### Scanner Output
+
+```
+
+[paste scan output here]
+
+```
+
+### Parser Output
+
+```
+
+[paste parse output here]
+
+```
+
+### Test Questions
+
+1. What tokens did the scanner identify?
+2. Did the parser accept "hello world"?
+3. What happens with "world hello"? Try: `echo "world hello" | parse`
+
+**Answers:**
+[your answers here]
+
+> **Development Tip:** This is the basic PLCC workflow you'll use all semester:
+>
+> 1. Write/modify grammar file
+> 2. Compile with `plccmk -c grammar`
+> 3. Test with `scan` and `parse` commands
+> 4. Iterate until working correctly
+
+---
+
+## QUESTION 2: PLCC Understanding
+
+Based on your experience with Question 1, answer these questions in a file called `q2/understanding.md`:
+
+# PLCC Understanding
+
+## Question 2.1
+
+What is the difference between the lexical specification and syntactic specification sections in a PLCC grammar?
+
+**Answer:** [your answer here]
+
+## Question 2.2
+
+What does the `skip WS '\s+'` line do, and why is it important?
+
+**Answer:** [your answer here]
+
+## Question 2.3
+
+In the grammar rule `<greeting> ::= HELLO WORLD`, what do the angle brackets `< >` represent versus the all-caps tokens?
+
+**Answer:** [your answer here]
+
+## Question 2.4
+
+What would happen if you removed the `skip WS '\s+'` line and tried to parse "hello world" (with a space)?
+
+**Answer:** [your answer here]
+
+## Question 2.5
+
+Based on what you've seen, what do you think the `plccmk`, `scan`, and `parse` commands do?
+
+**Answer:** [your answer here]
+
+---
+
+## QUESTION 3: Course Background and Expectations
+
+To help tailor the course content and pace, please create a file called `background.md` with the following information:
+
+## Course Expectations
+
+### Question 3.1: Learning Goals
+
+What do you hope to learn in this programming languages course?
+**Answer:** [your answer]
+
+### Question 3.2: Concerns
+
+Are there any particular topics or concepts you're worried about or find challenging?
+**Answer:** [your answer]
+
+### Question 3.3: Programming Language Interest
+
+Are there specific programming languages or language features you're curious about?
+**Answer:** [your answer]
+
+---
+
+## Submission Requirements
+
+Ensure your repository contains the following files:
+
+```
+.
+├── setup-verification.md
+├── background.md
+├── q1/
+│   └── grammar
+└── q2/
+    └── understanding.md
+```
+
+**To Submit:**
+
+1. Commit all files to your repository
+2. Push to GitHub (the `main` branch)
+3. Verify all files are visible on GitHub.com
+4. No additional submission required - we'll grade from your GitHub repository
+
+**Grading Criteria:**
+
+- **Submission (33.3%):** Work made available to instructoras required by submission guidelines. Software artifacts are located and named as specified in the assignment.
+- **Completeness (33.3%):** All problems are attempted. Incomplete problems are also incorrect.
+- **Correctness (33.3%):** Work demonstrates a clear understanding of the material.
+
+**Due Date:** Sep 3 by 11:59 PM
+
+**Late Policy:** 10% per day, maximum 5 days late
+
+---
+
+## Getting Help
+
+- **Office Hours:** Wednesday 12:30-1:30 PM (Herman 207), Tuesday 12:30-1:30 PM (Herman 207)
+- **Discord:** Course Discord server for peer discussion
+- **Syllabot:** AI assistant available 24/7 in your devcontainer
+- **Email:** declan.gray-mullen@wne.edu for private questions
+
+---
+
+_Course content developed by Declan Gray-Mullen for WNEU with Claude_
