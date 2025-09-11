@@ -78,15 +78,33 @@ parse < input
 ### Scanner Output
 
 ```
-
 [paste scan output here]
-
+ 1: !ERROR("1")
+   1: !ERROR(":")
+   1: !ERROR("H")
+   1: !ERROR("E")
+   1: !ERROR("L")
+   1: !ERROR("L")
+   1: !ERROR("O")
+   1: !ERROR("'")
+   1: HELLO 'hello'
+   1: !ERROR("'")
+   2: !ERROR("1")
+   2: !ERROR(":")
+   2: !ERROR("W")
+   2: !ERROR("O")
+   2: !ERROR("R")
+   2: !ERROR("L")
+   2: !ERROR("D")
+   2: !ERROR("'")
+   2: WORLD 'world'
+   2: !ERROR("'")
 ```
 
 ### Parser Output
 
 ```
-
+--> %%% Parse error: expected token HELLO, got !ERROR("1")
 [paste parse output here]
 
 ```
@@ -94,11 +112,15 @@ parse < input
 ### Test Questions
 
 1. What tokens did the scanner identify?
+It identified what was in input and if was the correct grammar to what was in the grammar file 
 2. Did the parser accept "hello world"?
+Yes it did 
 3. What happens with "world hello"? Try: `echo "world hello" | parse`
 
 **Answers:**
-[your answers here]
+It will give you an error because the grammar sets it to hello world must be grammar correct.
+when trying the 'echo world hello' you will get an error -> %%% Parse error: expected token HELLO, got !ERROR("`"
+
 
 > **Development Tip:** This is the basic PLCC workflow you'll use all semester:
 >
@@ -144,7 +166,6 @@ What would happen if you removed the `skip WS '\s+'` line and tried to parse "he
 Based on what you've seen, what do you think the `plccmk`, `scan`, and `parse` commands do?
 
 **Answer:** [your answer here]
-
 ---
 
 ## QUESTION 3: Course Background and Expectations

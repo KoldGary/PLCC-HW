@@ -1,0 +1,8 @@
+# Lexical specification
+skip WS '\s+'
+token Hello "hello"
+token World "world"
+%
+# Syntactic specification
+<program> ::= <Greeting>
+<greeting> ::= <Hello World>
